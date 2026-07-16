@@ -1,0 +1,8 @@
+,probabilidad
+P(A),0.2364
+P(B),0.3261
+P(A∩B),0.0004
+P(A∪B),0.5621
+P(A|B),0.0013
+P(B|A),0.0017
+verificacion_multiplicacion,0.0004

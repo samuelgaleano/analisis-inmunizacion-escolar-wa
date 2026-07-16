@@ -1,0 +1,7 @@
+,probabilidad
+P(D),0.4551
+P(D|B),0.7412
+P(D|B^c),0.3167
+P(D)_prob_total,0.4551
+P(B|D)_bayes,0.5311
+razon_de_riesgo,2.34

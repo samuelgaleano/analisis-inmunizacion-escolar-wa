@@ -1,0 +1,17 @@
+,X ~ Binomial,Y ~ Normal,Z ~ Poisson
+P(85<=Y<=92),,0.1732,
+P(X=10),0.1525,,
+P(X>=12),0.2481,,
+P(Y>95),,0.2769,
+P(Z=5),,,0.0
+P(Z>=20),,,1.0
+lambda,,,54.9253
+media,,85.6786,
+media_simulada,9.73,,54.9995
+media_teorica,9.7829,,
+n,30.0,,
+p,0.3261,,
+sd,,15.744,
+total_estudiantes_sin_esquema,,,134073.0
+varianza_simulada,6.5065,,54.9891
+varianza_teorica,6.5927,,

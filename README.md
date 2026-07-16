@@ -29,29 +29,53 @@ Y lo más útil para decidir: **un tercio de las escuelas concentra más de la m
 
 Cinco aproximaciones metodológicamente independientes —descriptiva, probabilística, inferencial, lineal y logística— convergen en la misma conclusión.
 
-📄 **[Informe completo](reports/informe_final.md)** · 📓 **[Notebook con el análisis paso a paso](notebooks/analisis_inmunizacion.ipynb)**
+## Por dónde empezar
+
+| Si quiere... | Abra |
+|---|---|
+| **Leer el análisis completo** (no requiere programar) | **[`reports/informe_final.md`](reports/informe_final.md)** — informe con las 24 figuras, 15 tablas, discusión y glosario |
+| Lo mismo, maquetado y navegable | `reports/informe_final.html` — archivo único, se abre con doble clic; para PDF: Ctrl+P |
+| **Ver el código y el razonamiento paso a paso** | **[`notebooks/analisis_inmunizacion.ipynb`](notebooks/analisis_inmunizacion.ipynb)** — ejecutado, con salidas y figuras visibles (GitHub lo renderiza sin descargarlo) |
+| Auditar las cifras | [`reports/resultados.json`](reports/resultados.json) y [`reports/tables/`](reports/tables/) (17 CSV) |
+| Entender la fuente de datos | [`data/README.md`](data/README.md) — diccionario de las 36 variables |
 
 ## Estructura del repositorio
 
 ```
 .
 ├── data/
-│   ├── README.md                    fuente, diccionario de datos y notas de calidad
-│   ├── raw/BaseWH_original.csv      descarga directa del portal del DOH (2.636 escuelas)
-│   ├── BaseWH_limpia.csv            base limpia completa (2.636)
-│   └── BaseWH_analitica.csv         base de trabajo (2.441)
+│   ├── README.md                       fuente, diccionario de datos y notas de calidad
+│   ├── raw/BaseWH_original.csv         descarga directa del portal del DOH (2.636 escuelas)
+│   ├── BaseWH_limpia.csv               base limpia completa (2.636)
+│   └── BaseWH_analitica.csv            base de trabajo (2.441)
+│
 ├── src/
-│   ├── preparacion_datos.py         limpieza y construcción de las bases (Python)
-│   ├── preparacion_datos.R          mismo proceso en R
-│   └── analisis_inmunizacion.py     pipeline de análisis: EDA, probabilidad,
-│                                    distribuciones, muestreo, inferencia, regresión
+│   ├── inmunizacion/                   el paquete de análisis
+│   │   ├── config.py                   rutas, columnas, umbrales y semilla
+│   │   ├── estilo.py                   paleta y ajustes comunes de las figuras
+│   │   ├── datos.py                    preparación desde la fuente + carga con validación
+│   │   ├── tablas.py                   exportación de tablas de apoyo
+│   │   ├── exploratorio.py             etapa 1 — descriptivos, territorio, cuartiles
+│   │   ├── probabilidad.py             etapa 2 — eventos, Bayes, Monte Carlo
+│   │   ├── distribuciones.py           etapa 3 — Binomial, Normal, Poisson
+│   │   ├── muestreo.py                 etapa 4 — simple, estratificado, conglomerados
+│   │   ├── inferencia.py               etapa 5 — intervalos de confianza y prueba t
+│   │   ├── regresion.py                etapa 6 — OLS, logística, escenarios
+│   │   └── pipeline.py                 encadena las seis etapas
+│   ├── preparar_datos.py               punto de entrada: reconstruye las bases
+│   ├── ejecutar_analisis.py            punto de entrada: análisis completo
+│   ├── construir_informe.py            punto de entrada: informe .md -> .html
+│   └── preparacion_datos.R             el mismo proceso de preparación, en R
+│
 ├── notebooks/
-│   └── analisis_inmunizacion.ipynb  recorrido narrativo del análisis (ejecutado)
+│   └── analisis_inmunizacion.ipynb     recorrido narrativo del análisis (ejecutado)
+│
 ├── reports/
-│   ├── informe_final.md             informe completo con metodología y conclusiones
-│   ├── resultados.json              todas las métricas calculadas
-│   ├── tables/                      tablas de apoyo en CSV
-│   └── figures/                     24 figuras
+│   ├── informe_final.md                informe completo
+│   ├── informe_final.html              versión maquetada y autocontenida
+│   ├── resultados.json                 todas las métricas calculadas
+│   ├── tables/                         17 tablas de apoyo en CSV
+│   └── figures/                        24 figuras
 └── requirements.txt
 ```
 
@@ -60,21 +84,35 @@ Cinco aproximaciones metodológicamente independientes —descriptiva, probabil�
 ```bash
 pip install -r requirements.txt
 
-python src/preparacion_datos.py      # base original -> bases de trabajo
-python src/analisis_inmunizacion.py  # análisis completo -> figuras + resultados.json
+python src/preparar_datos.py       # base original -> bases de trabajo
+python src/ejecutar_analisis.py    # análisis completo -> figuras + tablas + resultados.json
+python src/construir_informe.py    # informe_final.md -> informe_final.html
 ```
 
-El pipeline es determinista (`SEED = 42`): simulaciones y muestreos se reproducen exactamente. Cada etapa puede ejecutarse por separado desde el módulo:
+El pipeline es determinista (`SEED = 42`): simulaciones y muestreos se reproducen exactamente.
+
+**Ningún número del proyecto está escrito a mano.** Todo el cálculo vive en `src/inmunizacion/`; el informe, el notebook y las figuras consumen ese paquete, de modo que no pueden divergir entre sí.
+
+### Usar el paquete por partes
+
+Cada etapa es independiente y cada figura se puede pedir suelta. Las funciones `figura_*` devuelven la figura sin guardarla, y las `ajustar_*` devuelven el modelo de statsmodels:
 
 ```python
 import sys; sys.path.insert(0, "src")
-import analisis_inmunizacion as ai
+import inmunizacion as inm
+from inmunizacion import exploratorio, regresion
 
-ai.configurar_estilo()
-df = ai.cargar_datos()
+inm.configurar_estilo()
+df = inm.cargar_datos()
 
-resultados = ai.regresion(df)   # o: ai.eda, ai.probabilidad, ai.distribuciones,
-                                #    ai.muestreo, ai.inferencia
+exploratorio.descriptivos(df)                 # tabla de estadísticos
+fig = exploratorio.figura_dispersion(df)      # una figura concreta
+
+datos = regresion.datos_modelo(df)
+modelo = regresion.ajustar_ols_multiple(datos)
+print(modelo.summary())                       # la tabla completa del modelo
+
+resultados = inm.ejecutar_todo()              # o el análisis entero
 ```
 
 ## Metodología

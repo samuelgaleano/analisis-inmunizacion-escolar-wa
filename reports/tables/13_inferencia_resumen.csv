@@ -1,0 +1,7 @@
+estimacion,valor,ic_95_inferior,ic_95_superior,n
+Cobertura media (%),85.6786,85.0537,86.3035,2441
+Cobertura media · baja exención (%),88.6402,,,1645
+Cobertura media · alta exención (%),79.5582,,,796
+Diferencia alta − baja (pp),-9.0821,-10.3764,-7.7878,2441
+Proporción con cobertura ≥ 90 %,0.5449,0.5251,0.5646,2441
+Proporción bajo el umbral,0.4551,0.4354,0.4749,2441

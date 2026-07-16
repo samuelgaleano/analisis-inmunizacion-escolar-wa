@@ -1,0 +1,6 @@
+,coeficiente,error_estandar,t,p_valor,ic_95_inferior,ic_95_superior
+Intercepto,90.0228,0.529,170.175,0.0,88.9854,91.0601
+Exención personal,-0.9059,0.0452,-20.044,0.0,-0.9945,-0.8172
+Exención religiosa,-1.0723,0.2777,-3.861,0.0001,-1.6168,-0.5277
+Exención médica,-0.8883,0.1487,-5.974,0.0,-1.1799,-0.5968
+Matrícula (por estudiante),0.0034,0.0007,4.523,0.0,0.0019,0.0048

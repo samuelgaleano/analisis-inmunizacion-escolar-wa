@@ -1,11 +1,15 @@
 # Análisis de inmunización escolar — Washington 2014-2015
 # Probado con Python 3.12
 
+# Análisis (src/ejecutar_analisis.py)
 pandas>=2.2
 numpy>=1.26
 scipy>=1.11
 statsmodels>=0.14
 matplotlib>=3.8
+
+# Informe en HTML (src/construir_informe.py)
+markdown>=3.5
 
 # Solo para ejecutar el notebook (notebooks/analisis_inmunizacion.ipynb)
 jupyter>=1.0

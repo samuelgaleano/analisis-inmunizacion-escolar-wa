@@ -1,0 +1,6 @@
+,coeficiente,odds_ratio,or_ic_95_inferior,or_ic_95_superior,p_valor
+Constante,1.4689,4.3445,3.4962,5.3987,0.0
+Exención personal,-0.278,0.7573,0.7309,0.7846,0.0
+Exención religiosa,-0.4245,0.6541,0.5478,0.781,0.0
+Exención médica,-0.4069,0.6657,0.6061,0.7311,0.0
+Matrícula (por estudiante),0.0008,1.0008,1.0006,1.0011,0.0
