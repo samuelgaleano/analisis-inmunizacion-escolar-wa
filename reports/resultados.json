@@ -1,0 +1,365 @@
+{
+  "eda": {
+    "n_escuelas": 2441,
+    "n_escuelas_base_limpia": 2636,
+    "n_condados": 39,
+    "n_distritos": 280,
+    "descriptivos": {
+      "percent_complete_for_all_immunizations": {
+        "n": 2441.0,
+        "media": 85.6786,
+        "sd": 15.744,
+        "min": 0.0,
+        "p25": 83.1,
+        "mediana": 91.1,
+        "p75": 94.8,
+        "max": 100.0,
+        "asimetria": -2.6766,
+        "curtosis": 8.803
+      },
+      "percent_with_personal_exemption": {
+        "n": 2441.0,
+        "media": 5.0283,
+        "sd": 6.6803,
+        "min": 0.0,
+        "p25": 1.7,
+        "mediana": 3.4,
+        "p75": 5.9,
+        "max": 100.0,
+        "asimetria": 4.9408,
+        "curtosis": 40.0065
+      },
+      "percent_with_religious_exemption": {
+        "n": 2441.0,
+        "media": 0.3723,
+        "sd": 1.0381,
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "p75": 0.4,
+        "max": 17.9,
+        "asimetria": 8.4587,
+        "curtosis": 100.0933
+      },
+      "percent_with_medical_exemption": {
+        "n": 2441.0,
+        "media": 1.0309,
+        "sd": 1.9611,
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.5,
+        "p75": 1.2,
+        "max": 33.3,
+        "asimetria": 6.2068,
+        "curtosis": 59.3108
+      },
+      "percent_with_any_exemption": {
+        "n": 2441.0,
+        "media": 6.4145,
+        "sd": 7.5749,
+        "min": 0.0,
+        "p25": 2.6,
+        "mediana": 4.6,
+        "p75": 7.5,
+        "max": 100.0,
+        "asimetria": 4.465,
+        "curtosis": 33.3669
+      },
+      "k_12_enrollment": {
+        "n": 2441.0,
+        "media": 452.4252,
+        "sd": 386.3929,
+        "min": 1.0,
+        "p25": 172.0,
+        "mediana": 407.0,
+        "p75": 584.0,
+        "max": 3466.0,
+        "asimetria": 1.9392,
+        "curtosis": 5.6972
+      }
+    },
+    "exencion_promedio_pct": {
+      "Personal": 5.0283,
+      "Religiosa": 0.3723,
+      "Médica": 1.0309
+    },
+    "exencion_participacion_pct": {
+      "Personal": 74.77,
+      "Religiosa": 5.65,
+      "Médica": 19.59
+    },
+    "cobertura_por_esd": {
+      "EDUCATIONAL SERVICE DISTRICT 101": 80.2,
+      "EDUCATIONAL SERVICE DISTRICT 113": 82.03,
+      "EDUCATIONAL SERVICE DISTRICT 112": 82.99,
+      "OLYMPIC EDUCATIONAL SERVICE DISTRICT 114": 83.11,
+      "NORTHWEST EDUCATIONAL SERVICE DISTRICT 189": 85.83,
+      "PUGET SOUND EDUCATIONAL SERVICE DISTRICT 121": 86.97,
+      "NORTH CENTRAL EDUCATIONAL SERVICE DISTRICT 171": 89.19,
+      "EDUCATIONAL SERVICE DISTRICT 105": 90.26,
+      "EDUCATIONAL SERVICE DISTRICT 123": 91.4
+    },
+    "correlaciones_pearson": {
+      "Ex. personal": -0.4418,
+      "Ex. religiosa": -0.1611,
+      "Ex. médica": -0.2103,
+      "Matrícula": 0.1623
+    },
+    "cuartiles": {
+      "mediana_Q1": 95.3,
+      "mediana_Q4": 83.4,
+      "t_Q4_menor_Q1": -11.7418,
+      "p_valor": 1.6014265357485473e-30
+    },
+    "rangos_cobertura_pct": {
+      "<70%": 11.06,
+      "70-80%": 9.59,
+      "80-90%": 25.24,
+      "90-95%": 31.42,
+      "95-100%": 22.7
+    },
+    "rangos_exencion_personal_pct": {
+      "<1%": 17.12,
+      "1-3%": 27.37,
+      "3-5%": 23.92,
+      "5-10%": 21.88,
+      "≥10%": 9.71
+    }
+  },
+  "probabilidad": {
+    "experimento_A": {
+      "P(A)": 0.2364,
+      "P(B)": 0.3261,
+      "P(A∩B)": 0.0004,
+      "P(A∪B)": 0.5621,
+      "P(A|B)": 0.0013,
+      "P(B|A)": 0.0017,
+      "verificacion_multiplicacion": 0.0004
+    },
+    "experimento_B": {
+      "P(D)": 0.4551,
+      "P(D|B)": 0.7412,
+      "P(D|B^c)": 0.3167,
+      "P(D)_prob_total": 0.4551,
+      "P(B|D)_bayes": 0.5311
+    },
+    "experimento_C_simulacion": {
+      "n_simulaciones": 10000,
+      "simulado": {
+        "P(E)": 0.3233,
+        "P(D)": 0.4579,
+        "P(D∩E)": 0.2401,
+        "P(D|E)": 0.7427
+      },
+      "analitico": {
+        "P(E)": 0.3261,
+        "P(D)": 0.4551,
+        "P(D∩E)": 0.2417,
+        "P(D|E)": 0.7412
+      }
+    }
+  },
+  "distribuciones": {
+    "binomial_X": {
+      "n": 30,
+      "p": 0.3261,
+      "media_teorica": 9.7829,
+      "varianza_teorica": 6.5927,
+      "P(X=10)": 0.1525,
+      "P(X>=12)": 0.2481,
+      "media_simulada": 9.73,
+      "varianza_simulada": 6.5065
+    },
+    "normal_Y": {
+      "media": 85.6786,
+      "sd": 15.744,
+      "P(Y>95)": 0.2769,
+      "P(85<=Y<=92)": 0.1732
+    },
+    "poisson_Z": {
+      "lambda": 54.9253,
+      "P(Z=5)": 5.833495559469657e-18,
+      "P(Z>=20)": 1.0,
+      "media_simulada": 54.9995,
+      "varianza_simulada": 54.9891
+    }
+  },
+  "muestreo": {
+    "poblacion": {
+      "n": 2441,
+      "media": 85.6786,
+      "sd": 15.744
+    },
+    "mas": {
+      "n": 100,
+      "media": 86.693,
+      "sd": 13.8027
+    },
+    "estratificado": {
+      "n": 197,
+      "n_estratos": 39,
+      "media": 86.5107,
+      "sd": 14.3506
+    },
+    "conglomerados": {
+      "n": 107,
+      "k_distritos": 10,
+      "distritos": [
+        "BURLINGTON-EDISON SCHOOL DISTRICT",
+        "CASCADE SCHOOL DISTRICT",
+        "CLOVER PARK SCHOOL DISTRICT",
+        "COLUMBIA (STEVENS) SCHOOL DISTRICT",
+        "EDMONDS SCHOOL DISTRICT",
+        "HARRINGTON SCHOOL DISTRICT",
+        "KIONA-BENTON CITY SCHOOL DISTRICT",
+        "MARY M KNIGHT SCHOOL DISTRICT",
+        "PATEROS SCHOOL DISTRICT",
+        "WHITE SALMON VALLEY SCHOOL DISTRICT"
+      ],
+      "media": 85.2757,
+      "sd": 20.5033
+    }
+  },
+  "inferencia": {
+    "ic_media": {
+      "n": 2441,
+      "media": 85.6786,
+      "ic_95": [
+        85.0537,
+        86.3035
+      ]
+    },
+    "prueba_t_welch": {
+      "n_alta": 796,
+      "n_baja": 1645,
+      "media_alta": 79.5582,
+      "media_baja": 88.6402,
+      "t": -13.7637,
+      "p_valor": 9.75706122665953e-41
+    },
+    "ic_diferencia": {
+      "diferencia": -9.0821,
+      "gl_welch": 1540.3,
+      "ic_95": [
+        -10.3764,
+        -7.7878
+      ]
+    },
+    "ic_proporcion_90": {
+      "proporcion": 0.5449,
+      "ic_95": [
+        0.5251,
+        0.5646
+      ]
+    }
+  },
+  "regresion": {
+    "n_modelos": 2441,
+    "correlaciones": {
+      "ex_personal": {
+        "r": -0.4418,
+        "p_valor": 3.816155508243304e-117
+      },
+      "ex_religiosa": {
+        "r": -0.1611,
+        "p_valor": 1.1652062732166813e-15
+      },
+      "ex_medica": {
+        "r": -0.2103,
+        "p_valor": 8.619824888024846e-26
+      },
+      "matricula": {
+        "r": 0.1623,
+        "p_valor": 7.189427352306028e-16
+      }
+    },
+    "shapiro_wilk_n500": {
+      "cobertura": {
+        "W": 0.7189,
+        "p_valor": 3.904954615650823e-28
+      },
+      "ex_personal": {
+        "W": 0.7042,
+        "p_valor": 9.972087029903593e-29
+      }
+    },
+    "ols_simple": {
+      "intercepto": 90.9138,
+      "beta_ex_personal": -1.0411,
+      "r2": 0.1952,
+      "p_valor_beta": 3.81615550825004e-117
+    },
+    "ols_multiple": {
+      "coeficientes": {
+        "Intercept": 90.0228,
+        "ex_personal": -0.9059,
+        "ex_religiosa": -1.0723,
+        "ex_medica": -0.8883,
+        "matricula": 0.0034
+      },
+      "p_valores": {
+        "Intercept": 0.0,
+        "ex_personal": 7.606148127855288e-83,
+        "ex_religiosa": 0.00011577787276786458,
+        "ex_medica": 2.652260950828683e-09,
+        "matricula": 6.4038368506395015e-06
+      },
+      "r2": 0.2179,
+      "r2_ajustado": 0.2166
+    },
+    "logit": {
+      "coeficientes": {
+        "const": 1.4689,
+        "ex_personal": -0.278,
+        "ex_religiosa": -0.4245,
+        "ex_medica": -0.4069,
+        "matricula": 0.0008
+      },
+      "odds_ratios": {
+        "const": 4.3445,
+        "ex_personal": 0.7573,
+        "ex_religiosa": 0.6541,
+        "ex_medica": 0.6657,
+        "matricula": 1.0008
+      },
+      "or_ic_95": {
+        "const": [
+          3.4962,
+          5.3987
+        ],
+        "ex_personal": [
+          0.7309,
+          0.7846
+        ],
+        "ex_religiosa": [
+          0.5478,
+          0.781
+        ],
+        "ex_medica": [
+          0.6061,
+          0.7311
+        ],
+        "matricula": [
+          1.0006,
+          1.0011
+        ]
+      },
+      "pseudo_r2": 0.224,
+      "p_valor_lr": 8.53886036522937e-162
+    },
+    "escenarios": {
+      "definicion": {
+        "baja_exencion": "personal 2%, religiosa 1%, médica 0.2%, matrícula 500",
+        "alta_exencion": "personal 8%, religiosa 2%, médica 0.2%, matrícula 500"
+      },
+      "cobertura_esperada_ols": {
+        "baja_exencion": 88.65,
+        "alta_exencion": 82.14
+      },
+      "prob_cobertura_90_logit": {
+        "baja_exencion": 0.6946,
+        "alta_exencion": 0.2192
+      }
+    }
+  }
+}
