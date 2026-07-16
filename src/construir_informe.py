@@ -29,6 +29,7 @@ from datetime import date
 from pathlib import Path
 
 import markdown
+from markdown.extensions.toc import slugify_unicode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -349,7 +350,10 @@ def construir() -> Path:
     cuerpo = markdown.markdown(
         md_texto,
         extensions=["tables", "fenced_code", "attr_list", "toc", "sane_lists", "md_in_html"],
-        extension_configs={"toc": {"permalink": False}},
+        # slugify_unicode conserva los acentos en los id, igual que hace GitHub.
+        # Con el slugify por defecto, '9. Discusión' genera id='9-discusion' y los
+        # enlaces del índice —escritos para GitHub, con acento— quedan rotos aquí.
+        extension_configs={"toc": {"permalink": False, "slugify": slugify_unicode}},
     )
 
     cuerpo = _pies_de_figura(cuerpo)

@@ -28,7 +28,7 @@ curl -o data/raw/BaseWH_original.csv \
 Las dos bases derivadas se regeneran con:
 
 ```bash
-python src/preparacion_datos.py     # o: Rscript src/preparacion_datos.R
+python src/preparar_datos.py        # o: Rscript src/preparacion_datos.R
 ```
 
 Ambos scripts aplican las mismas reglas y producen bases idénticas.

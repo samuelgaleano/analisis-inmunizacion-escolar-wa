@@ -666,7 +666,7 @@ Variable dependiente binaria: `alta_cobertura = 1` si cobertura ≥ 90 %.
 | **Exención personal** | −0.278 | **0.757** | [0.731, 0.785] | −24.3 % de odds por punto |
 | Exención religiosa | −0.425 | **0.654** | [0.548, 0.781] | −34.6 % por punto |
 | Exención médica | −0.407 | **0.666** | [0.606, 0.731] | −33.4 % por punto |
-| Matrícula | +0.0008 | 1.0008 | [1.0006, 1.0011] | efecto despreciable |
+| Matrícula (por estudiante) | +0.0008 | 1.0008 | [1.0006, 1.0011] | efecto despreciable |
 
 > Pseudo-R² = 0.224 · *p*-valor global ≈ 8.5·10⁻¹⁶²
 
@@ -816,54 +816,63 @@ Términos estadísticos del informe, en lenguaje llano.
 
 ## Índice de figuras y tablas
 
-**Figuras** (todas en [`reports/figures/`](figures/))
+**Figuras** — todas en [`reports/figures/`](figures/).
 
-| # | Figura | Sección |
-|---|---|---|
-| 1 | Distribución de la cobertura | 3.1 |
-| 2 | Escuelas por rango de cobertura | 3.1 |
-| 3 | Exención promedio por tipo | 3.2 |
-| 4 | Participación por tipo en el total de exenciones | 3.2 |
-| 5 | Escuelas por rango de exención personal | 3.2 |
-| 6 | Dispersión: exención personal vs cobertura | 3.3 |
-| 7 | Matriz de correlaciones | 3.3 |
-| 8 | Cobertura por cuartiles de exención personal | 3.4 |
-| 9 | Cobertura promedio por ESD | 3.5 |
-| 10 | Probabilidades de los eventos básicos | 4.1 |
-| 11 | Riesgo condicional de baja cobertura | 4.2 |
-| 12 | Monte Carlo vs cálculo analítico | 4.3 |
-| 13 | X ~ Binomial | 5.1 |
-| 14 | Y ~ Normal | 5.2 |
-| 15 | Z ~ Poisson | 5.3 |
-| 16 | Distribuciones por método de muestreo | 6 |
-| 17 | Comparación de medias y desviaciones | 6 |
-| 18 | Comparación entre grupos de exención | 7.2 |
-| 19 | IC de la diferencia de medias | 7.3 |
-| 20 | Regresión lineal simple | 8.2 |
-| 21 | Diagnóstico de residuos | 8.4 |
-| 22 | Curva logística | 8.5 |
-| 23 | Odds ratios | 8.5 |
-| 24 | Escenarios comparados | 8.6 |
+La numeración del informe sigue el orden del relato; el nombre del archivo sigue el orden en
+que las genera el pipeline (por etapa de análisis). Por eso no coinciden, y por eso esta tabla
+incluye el archivo: es lo que permite localizar cualquier figura en disco.
 
-**Tablas** (las 17 tablas de apoyo en CSV están en [`reports/tables/`](tables/))
+| # | Figura | Sección | Archivo |
+|---|---|---|---|
+| 1 | Distribución de la cobertura | 3.1 | `F01_distribucion_cobertura.png` |
+| 2 | Escuelas por rango de cobertura | 3.1 | `F08_rangos_cobertura.png` |
+| 3 | Exención promedio por tipo | 3.2 | `F02_exenciones_promedio_por_tipo.png` |
+| 4 | Participación por tipo en el total de exenciones | 3.2 | `F03_participacion_exenciones.png` |
+| 5 | Escuelas por rango de exención personal | 3.2 | `F09_rangos_exencion_personal.png` |
+| 6 | Dispersión: exención personal vs cobertura | 3.3 | `F04_dispersion_personal_vs_cobertura.png` |
+| 7 | Matriz de correlaciones | 3.3 | `F06_correlaciones.png` |
+| 8 | Cobertura por cuartiles de exención personal | 3.4 | `F07_cobertura_por_cuartiles.png` |
+| 9 | Cobertura promedio por ESD | 3.5 | `F05_cobertura_por_esd.png` |
+| 10 | Probabilidades de los eventos básicos | 4.1 | `F10_probabilidades_eventos.png` |
+| 11 | Riesgo condicional de baja cobertura | 4.2 | `F11_probabilidad_condicional_riesgo.png` |
+| 12 | Monte Carlo vs cálculo analítico | 4.3 | `F12_simulacion_montecarlo.png` |
+| 13 | X ~ Binomial | 5.1 | `F13_binomial.png` |
+| 14 | Y ~ Normal | 5.2 | `F14_normal.png` |
+| 15 | Z ~ Poisson | 5.3 | `F15_poisson.png` |
+| 16 | Distribuciones por método de muestreo | 6 | `F16_muestreo_distribuciones.png` |
+| 17 | Comparación de medias y desviaciones | 6 | `F17_muestreo_comparacion.png` |
+| 18 | Comparación entre grupos de exención | 7.2 | `F18_comparacion_grupos.png` |
+| 19 | IC de la diferencia de medias | 7.3 | `F19_ic_diferencia_medias.png` |
+| 20 | Regresión lineal simple | 8.2 | `F20_regresion_simple.png` |
+| 21 | Diagnóstico de residuos | 8.4 | `F21_diagnostico_residuos.png` |
+| 22 | Curva logística | 8.5 | `F22_curva_logistica.png` |
+| 23 | Odds ratios | 8.5 | `F23_odds_ratios.png` |
+| 24 | Escenarios comparados | 8.6 | `F24_escenarios.png` |
 
-| # | Tabla | Sección |
-|---|---|---|
-| 1 | Bases de trabajo | 2 |
-| 2 | Estadísticos descriptivos | 3 |
-| 3 | Escuelas por rango de cobertura | 3.1 |
-| 4 | Exenciones por tipo | 3.2 |
-| 5 | Correlación de Pearson con la cobertura | 3.3 |
-| 6 | Cobertura por cuartil de exención personal | 3.4 |
-| 7 | Cobertura por Educational Service District | 3.5 |
-| 8 | Probabilidades de los eventos básicos | 4.1 |
-| 9 | Riesgo condicional de baja cobertura | 4.2 |
-| 10 | Resumen de los tres modelos de distribución | 5 |
-| 11 | Comparación de diseños muestrales | 6 |
-| 12 | Resumen de estimaciones | 7 |
-| 13 | Regresión lineal múltiple | 8.3 |
-| 14 | Regresión logística: odds ratios | 8.5 |
-| 15 | Escenarios comparados | 8.6 |
+**Tablas** — las del informe, y el CSV de apoyo correspondiente en
+[`reports/tables/`](tables/) cuando lo hay.
+
+| # | Tabla | Sección | CSV de apoyo |
+|---|---|---|---|
+| 1 | Bases de trabajo | 2 | — |
+| 2 | Estadísticos descriptivos | 3 | `01_descriptivos_globales.csv` |
+| 3 | Escuelas por rango de cobertura | 3.1 | `06_rangos_cobertura.csv` |
+| 4 | Exenciones por tipo | 3.2 | `02_exencion_por_tipo.csv` |
+| 5 | Correlación de Pearson con la cobertura | 3.3 | `03_correlaciones_con_cobertura.csv` |
+| 6 | Cobertura por cuartil de exención personal | 3.4 | `05_cobertura_por_cuartiles.csv` |
+| 7 | Cobertura por Educational Service District | 3.5 | `04_cobertura_por_esd.csv` |
+| 8 | Probabilidades de los eventos básicos | 4.1 | `08_probabilidad_eventos.csv` |
+| 9 | Riesgo condicional de baja cobertura | 4.2 | `09_probabilidad_riesgo.csv` |
+| 10 | Resumen de los tres modelos de distribución | 5 | `11_distribuciones.csv` |
+| 11 | Comparación de diseños muestrales | 6 | `12_muestreo_comparacion.csv` |
+| 12 | Resumen de estimaciones | 7 | `13_inferencia_resumen.csv` |
+| 13 | Regresión lineal múltiple | 8.3 | `15_ols_multiple.csv` |
+| 14 | Regresión logística: odds ratios | 8.5 | `16_logit_odds_ratios.csv` |
+| 15 | Escenarios comparados | 8.6 | `17_escenarios.csv` |
+
+Los CSV restantes no tienen una tabla equivalente en el informe:
+`07_rangos_exencion_personal.csv` (Figura 5), `10_montecarlo_vs_analitico.csv` (Figura 12) y
+`14_ols_simple.csv` (§8.2).
 
 ## Reproducibilidad
 

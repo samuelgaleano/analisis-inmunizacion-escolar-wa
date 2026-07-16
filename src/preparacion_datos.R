@@ -9,9 +9,9 @@
 #   data/BaseWH_limpia.csv      todas las escuelas reportadas (2.636)
 #   data/BaseWH_analitica.csv   escuelas con información clave (2.441)
 #
-# Es el equivalente en R de src/preparacion_datos.py: ambos scripts aplican
-# las mismas reglas y generan bases idénticas; puede usarse cualquiera de los
-# dos según el stack disponible.
+# Es el equivalente en R de src/inmunizacion/datos.py (que se ejecuta con
+# `python src/preparar_datos.py`): ambos aplican las mismas reglas y generan
+# bases idénticas; puede usarse cualquiera de los dos según el stack disponible.
 #
 # Uso (desde la raíz del proyecto):
 #   Rscript src/preparacion_datos.R
